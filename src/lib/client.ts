@@ -15,7 +15,7 @@ export class VictronMqttClient {
     private readonly adapter: ioBroker.Adapter;
     private readonly config: VictronCerboAdapterConfig;
     private mqttClient: mqtt.MqttClient | null = null;
-    private keepaliveTimer: ReturnType<typeof setInterval> | null = null;
+    private keepaliveTimer: ioBroker.Interval | undefined | null = null;
     private readonly existingObjects = new Set<string>();
     private readonly stateTypes = new Map<string, ioBroker.CommonType>();
     /** The value last written to each state */
@@ -121,7 +121,7 @@ export class VictronMqttClient {
 
     private startKeepalive(): void {
         if (this.keepaliveTimer) {
-            clearInterval(this.keepaliveTimer);
+            this.adapter.clearInterval(this.keepaliveTimer);
         }
 
         const interval = (parseInt(String(this.config.keepaliveInterval), 10) || 30) * 1000;
@@ -129,7 +129,7 @@ export class VictronMqttClient {
         // Send it immediately
         this.sendKeepalive();
 
-        this.keepaliveTimer = setInterval(() => this.sendKeepalive(), interval);
+        this.keepaliveTimer = this.adapter.setInterval(() => this.sendKeepalive(), interval);
     }
 
     private sendKeepalive(): void {
@@ -517,7 +517,7 @@ export class VictronMqttClient {
 
     async destroy(): Promise<void> {
         if (this.keepaliveTimer) {
-            clearInterval(this.keepaliveTimer);
+            this.adapter.clearInterval(this.keepaliveTimer);
             this.keepaliveTimer = null;
         }
 
