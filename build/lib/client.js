@@ -138,12 +138,12 @@ class VictronMqttClient {
     }
     startKeepalive() {
         if (this.keepaliveTimer) {
-            clearInterval(this.keepaliveTimer);
+            this.adapter.clearInterval(this.keepaliveTimer);
         }
         const interval = (parseInt(String(this.config.keepaliveInterval), 10) || 30) * 1000;
         // Send it immediately
         this.sendKeepalive();
-        this.keepaliveTimer = setInterval(() => this.sendKeepalive(), interval);
+        this.keepaliveTimer = this.adapter.setInterval(() => this.sendKeepalive(), interval);
     }
     sendKeepalive() {
         if (!this.mqttClient || !this.portalId) {
@@ -476,7 +476,7 @@ class VictronMqttClient {
     }
     async destroy() {
         if (this.keepaliveTimer) {
-            clearInterval(this.keepaliveTimer);
+            this.adapter.clearInterval(this.keepaliveTimer);
             this.keepaliveTimer = null;
         }
         if (this.mqttClient) {

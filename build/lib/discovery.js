@@ -83,7 +83,7 @@ function findMqttBrokers(adapter, timeout) {
                 });
             }
         });
-        setTimeout(() => {
+        adapter.setTimeout(() => {
             browser.stop();
             instance.destroy();
             resolve(brokers);
@@ -118,7 +118,7 @@ function probeVictronBroker(adapter, ip, port, name) {
                 }
             }
         };
-        const timer = setTimeout(() => {
+        const timer = adapter.setTimeout(() => {
             // Timeout - if we got a portalId, it's a Victron device
             if (portalId) {
                 resolved = true;
@@ -173,7 +173,7 @@ function probeVictronBroker(adapter, ip, port, name) {
                 }
                 // If we have all info, resolve early
                 if (portalId && model) {
-                    clearTimeout(timer);
+                    adapter.clearTimeout(timer);
                     resolved = true;
                     client.end(true);
                     resolve({
@@ -192,7 +192,7 @@ function probeVictronBroker(adapter, ip, port, name) {
             }
         });
         client.on('error', () => {
-            clearTimeout(timer);
+            adapter.clearTimeout(timer);
             cleanup();
             resolve(null);
         });
