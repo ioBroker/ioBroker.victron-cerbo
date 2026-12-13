@@ -82,7 +82,7 @@ class VictronMqttClient {
             connectTimeout: 10000,
         };
         const user = (this.config.user || '').trim();
-        const password = (this.config.password || '').trim();
+        const password = this.config.password || '';
         if (user) {
             options.username = user;
         }

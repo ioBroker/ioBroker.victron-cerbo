@@ -54,7 +54,7 @@ export class VictronMqttClient {
         };
 
         const user = (this.config.user || '').trim();
-        const password = (this.config.password || '').trim();
+        const password = this.config.password || '';
         if (user) {
             options.username = user;
         } else if (password) {
