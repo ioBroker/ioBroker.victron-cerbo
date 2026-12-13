@@ -57,6 +57,10 @@ class VictronMqttClient {
     lastValues = new Map();
     /** Whether the current connection already asked the Cerbo for all of its values */
     fullPublishRequested = false;
+    /** Whether the broker accepted the connection at least once */
+    wasConnected = false;
+    /** Connection attempts that failed before the broker ever accepted the connection */
+    failedAttempts = 0;
     portalId;
     constructor(adapter) {
         this.adapter = adapter;
@@ -77,16 +81,24 @@ class VictronMqttClient {
             reconnectPeriod: 5000,
             connectTimeout: 10000,
         };
-        if (this.config.user) {
-            options.username = this.config.user;
+        const user = (this.config.user || '').trim();
+        const password = (this.config.password || '').trim();
+        if (user) {
+            options.username = user;
         }
-        if (this.config.password) {
-            options.password = this.config.password;
+        else if (password) {
+            // MQTT does not allow a password without a user name, and Venus OS accepts any user name
+            options.username = 'iobroker';
+            this.adapter.log.info('No MQTT user configured, using "iobroker" because a password is set (the broker requires a username together with a password)');
+        }
+        if (password) {
+            options.password = password;
         }
         this.adapter.log.info(`Connecting to Victron Cerbo MQTT broker at ${url}`);
         this.mqttClient = mqtt.connect(url, options);
         this.mqttClient.on('connect', () => {
             this.adapter.log.info('Connected to Victron Cerbo MQTT broker');
+            this.wasConnected = true;
             void this.adapter.setState('info.connection', true, true);
             // a new session has no subscriptions: the first keepalive has to bring all values
             this.fullPublishRequested = false;
@@ -102,6 +114,10 @@ class VictronMqttClient {
         this.mqttClient.on('close', () => {
             this.adapter.log.info('MQTT connection closed');
             void this.adapter.setState('info.connection', false, true);
+            // warn only once, not on every reconnect
+            if (!this.wasConnected && ++this.failedAttempts === 3) {
+                this.adapter.log.warn('Cannot connect to the MQTT broker of the Cerbo. Please check the user, the password and the security profile on the Cerbo');
+            }
         });
         this.mqttClient.on('offline', () => {
             this.adapter.log.warn('MQTT client offline');
