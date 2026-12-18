@@ -33,7 +33,7 @@ GUI v2 connects to the MQTT web socket at the root of the host (`/websocket-mqtt
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
-* (@GermanBluefox) Fixed: endless reconnect when a password was set without a user (#82)
+- (@GermanBluefox) Fixed: endless reconnect when a password was set without a user (#82)
 
 ### 1.0.2 (2026-11-05)
 - (copilot) Adapter requires node.js >= 22.19.0 now
