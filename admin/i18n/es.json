@@ -23,5 +23,6 @@
     "127.0.0.1 is enough if admin runs on the same host": "127.0.0.1 es suficiente si admin se ejecuta en el mismo host",
     "Port of the web server": "Puerto del servidor web",
     "Show the Cerbo in web instance": "Mostrar el Cerbo en la instancia web",
-    "Reachable under /victron-cerbo.0/ of the web instance": "Accesible en /victron-cerbo.0/ de la instancia web"
+    "Reachable under /victron-cerbo.0/ of the web instance": "Accesible en /victron-cerbo.0/ de la instancia web",
+    "Venus OS accepts any user name, only the password is checked. If empty and a password is set, \"iobroker\" is used": "Venus OS acepta cualquier nombre de usuario, solo se comprueba la contraseña. Si está vacío y hay una contraseña configurada, se usa \"iobroker\""
 }

@@ -59,6 +59,7 @@
             "newLine": true,
             "type": "text",
             "label": "User",
+            "help": "Venus OS accepts any user name, only the password is checked. If empty and a password is set, \"iobroker\" is used",
             "xs": 12,
             "sm": 12,
             "md": 6,
