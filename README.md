@@ -32,7 +32,7 @@ GUI v2 connects to the MQTT web socket at the root of the host (`/websocket-mqtt
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.0.3 (2026-12-18)
 - (@GermanBluefox) Fixed: endless reconnect when a password was set without a user (#82)
 
 ### 1.0.2 (2026-11-05)
@@ -51,9 +51,6 @@ GUI v2 connects to the MQTT web socket at the root of the host (`/websocket-mqtt
 
 ### 0.2.1 (2026-04-12)
 * (@GermanBluefox) Implemented the tests
-
-### 0.1.0 (2026-04-11)
-* (@GermanBluefox) Corrected some states
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

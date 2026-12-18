@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "victron-cerbo",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "news": {
+      "1.0.3": {
+        "en": "Fixed: endless reconnect when a password was set without a user (#82)",
+        "de": "Behoben: Endlos neu verbinden ohne Nutzer (#82)",
+        "ru": "Исправлено: бесконечное повторное подключение, когда пароль был установлен без пользователя (#82)",
+        "pt": "Corrigido: reconexão sem fim ao definir uma senha sem usuário (#82)",
+        "nl": "Opgelost: eindeloos opnieuw verbinding maken als er een wachtwoord werd ingesteld zonder gebruiker (#82)",
+        "fr": "Corrigé : reconnexion sans fin à un mot de passe défini sans nom d'utilisateur (#82)",
+        "it": "Risolto: riconnessione infinita senza utente (#82)",
+        "es": "Corregido: reconexión sin fin al fijar una contraseña sin usuario (#82)",
+        "pl": "Naprawiono: niekończące się ponowne połączenie, gdy hasło zostało ustawione bez użytkownika (#82)",
+        "uk": "Виправлено: нескінченне повторне підключення, коли пароль був встановлений без користувача (#82)",
+        "zh-cn": "修复：在没有用户的情况下设置密码时无休止地重新连接 (#82)"
+      },
       "1.0.2": {
         "en": "Adapter requires node.js >= 22.19.0 now\nioBroker.web can stop the web extension and start it again with new settings instead of restarting itself (`supportsHotReload`, with a version of web that supports it). When it is stopped, the web extension now also closes the connections of GUI v2 to the Cerbo",
         "de": "Adapter benötigt jetzt node.js >= 22.19.0\nioBroker.Web kann die Erweiterung beenden und mit neuen Einstellungen starten, statt sich selbst neu zu starten (`supportHotReload`, mit einer Webversion, die das unterstützt). Wenn es gestoppt ist, schließt das Web Extension jetzt auch GUI v2 zum Cerbo",
